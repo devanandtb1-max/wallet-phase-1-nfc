@@ -1,9 +1,12 @@
 import type { ReactNode } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { HomePage } from './pages/HomePage';
 import { ProfilePage } from './pages/ProfilePage';
 import { EditProfilePage } from './pages/EditProfilePage';
 import { LoginPage } from './pages/LoginPage';
+import { ActivityPage } from './pages/ActivityPage';
+import { SettingsPage } from './pages/SettingsPage';
 
 function ProtectedRoute({ children }: { children: ReactNode }) {
   const { isLoggedIn, loading } = useAuth();
@@ -27,11 +30,18 @@ function ProtectedRoute({ children }: { children: ReactNode }) {
 function AppRoutes() {
   return (
     <Routes>
-      {/* Redirect root '/' to default profile */}
-      <Route path="/" element={<Navigate to="/user/alex" replace />} />
+      {/* Root App Dashboard Screen */}
+      <Route path="/" element={<HomePage />} />
+      <Route path="/dashboard" element={<HomePage />} />
 
       {/* Public dynamic profile card route */}
       <Route path="/user/:username" element={<ProfilePage />} />
+
+      {/* System Activity & Logs */}
+      <Route path="/activity" element={<ActivityPage />} />
+
+      {/* System Settings & Config */}
+      <Route path="/settings" element={<SettingsPage />} />
 
       {/* Owner Login / Register route */}
       <Route path="/login" element={<LoginPage />} />
@@ -45,6 +55,9 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
+
+      {/* Catch-all redirect to Home */}
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
